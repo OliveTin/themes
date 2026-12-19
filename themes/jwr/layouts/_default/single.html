@@ -1,71 +1,99 @@
-{{ define "header" }}
-{{ partial "page-header.html" . }}
-{{ end }}
-
 {{ define "main" }}
-{{ $section := .Site.GetPage "section" .Section }}
-<aside class = "currentPage">
-	You are viewing a single theme.
-</aside>
+{{ $featured_image := partial "func/GetFeaturedImage.html" . }}
+{{ $repo := strings.TrimSuffix ".git" .Params.GitHubRepo }}
+{{ $gitRepo := printf "%s.git" $repo }}
+{{ with .Params.GitSubdirectory }}{{ $gitRepo = printf "%s#%s" $gitRepo . }}{{ end }}
 
-<script>
-function copyToClipboard(text) {
-  var textArea = document.createElement("textarea");
-  textArea.value = text;
-  document.body.appendChild(textArea);
-  textArea.select();
-  document.execCommand("Copy");
-  textArea.remove();
-}
-</script>
-
-<article>
-	{{ partial "post-header.html" . }}
-
-	{{ if .Params.featured_image_credit }}
-	<aside class = "featuredImageCredit">
-		Featured image by <a href = "{{ .Params.featured_image_url }}">{{ .Params.featured_image_credit }}</a>
-	</aside>
-	{{ end }}
-
-	<p>The OliveTin project would really like to thank <strong>{{ .Params.Author }}</strong> for contributing this theme to the themes repository. </p>
-
-	<p><strong>Theme Name: </strong> {{ .Title }}</p>
-
-	<h3>Easy Installation with `olivetin-get-theme`</h3>
-	<p><strong>Theme's Git Repository:</strong> <pre>{{ .Params.GitHubRepo }}.git</pre></p>
-	<button class = "styledButton" onclick = "copyToClipboard('{{ .Params.GitHubRepo }}.git')">Copy Git Repo</button>
-
-	<p><a href = "https://docs.olivetin.app/reference/reference_themes_for_users.html">Theme installation instructions</a></p>
-
-	<h3>Manual Install</h3>
-	<p><strong>Theme's GitHub Page:</strong> <a href = "{{ .Params.GitHubRepo }}">{{ .Params.GitHubRepo }}</a></p>
-	<p><a class = "styledButton" href = "{{ .Params.GitHubRepo }}/archive/refs/heads/main.zip">Download ZIP</a></p>
-
-	<p><a href = "https://docs.olivetin.app/reference/reference_themes_for_users.html">Theme installation instructions</a></p>
-	<div>
-		{{- .Content -}}
+<div class="page-hero">
+	<div class="contentWrap">
+		<p class="breadcrumb"><a href="{{ .Site.Home.RelPermalink }}"><i class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></i>All themes</a></p>
+		<h1>{{ .Title }}</h1>
+		<p class="section-lead">By <strong>{{ .Params.Author }}</strong>. The OliveTin project would like to thank them for contributing this theme.</p>
+		{{ partial "tags.html" . }}
 	</div>
+</div>
 
-</article>
+{{ if or $featured_image .Content }}
+<div class="alt-section">
+	<div class="contentWrap">
+		{{ if $featured_image }}
+		<figure class="showcase-figure">
+			<img src="{{ $featured_image }}" alt="Screenshot of the {{ .Title }} theme" />
+		</figure>
+		{{ end }}
 
-<aside>
-	<h3>Tags</h3>
-	{{- partial "tags.html" . -}}
-
-	<div>
-		{{ if .Site.DisqusShortname }}
-		{{ template "_internal/disqus.html" . }}
+		{{ with .Content }}
+		<div class="theme-description">{{ . }}</div>
 		{{ end }}
 	</div>
-</aside>
-
-{{- partial "menu-contextual.html" . -}}
-
-{{ if .Params.Medium }}
-<aside>
-	<p>This article is also published on <a href = "{{ .Params.Medium }}">Medium.com</a>.</p>
-</aside>
+</div>
 {{ end }}
 
+<div class="alt-section">
+	<div class="contentWrap">
+		<h2>Install with olivetin-get-theme</h2>
+		<p class="section-lead">Run the "Get OliveTin Theme" action, and paste in this Git repository.</p>
+
+		<div class="copy-field">
+			<pre class="showcase-code" tabindex="0"><code>{{ $gitRepo }}</code></pre>
+			<button type="button" class="btn btn-primary" data-copy="{{ $gitRepo }}">
+				<i class="hgi-stroke hgi-copy-01" aria-hidden="true"></i>
+				<span class="copy-label">Copy</span>
+			</button>
+		</div>
+
+		{{ with .Params.GitSubdirectory }}
+		<p>This theme is a folder of a larger repository. The <tt>#{{ . }}</tt> at the end of the URL tells <tt>olivetin-get-theme</tt> which folder to install, and needs a recent version of OliveTin.</p>
+		{{ end }}
+
+		<p class="section-docs">
+			<a class="btn btn-secondary" href="https://docs.olivetin.app/reference/reference_themes_for_users.html">
+				<i class="hgi-stroke hgi-book-open-02" aria-hidden="true"></i>
+				Docs: installing themes
+			</a>
+		</p>
+	</div>
+</div>
+
+<div class="alt-section">
+	<div class="contentWrap">
+		<h2>Install by hand</h2>
+		{{ with .Params.GitSubdirectory }}
+		{{ $themePage := printf "%s/tree/main/%s" $repo . }}
+		<p class="section-lead">Save the theme's files in a new folder under <tt>custom-webui/themes/</tt> in your config directory, then set <tt>themeName</tt> to that folder's name in your <tt>config.yaml</tt>.</p>
+		<p class="hero-actions hero-actions--left">
+			<a class="btn btn-primary" href="{{ $repo }}/raw/main/{{ . }}/theme.css">
+				<i class="hgi-stroke hgi-download-04" aria-hidden="true"></i>
+				Download theme.css
+			</a>
+			<a class="btn btn-secondary" href="{{ $themePage }}">
+				<i class="hgi-stroke hgi-github" aria-hidden="true"></i>
+				View on GitHub
+			</a>
+		</p>
+		{{ else }}
+		<p class="section-lead">Save the theme's files in a new folder under <tt>custom-webui/themes/</tt> in your config directory, then set <tt>themeName</tt> to that folder's name in your <tt>config.yaml</tt>.</p>
+		<p class="hero-actions hero-actions--left">
+			<a class="btn btn-primary" href="{{ $repo }}/archive/refs/heads/main.zip">
+				<i class="hgi-stroke hgi-download-04" aria-hidden="true"></i>
+				Download ZIP
+			</a>
+			<a class="btn btn-secondary" href="{{ $repo }}">
+				<i class="hgi-stroke hgi-github" aria-hidden="true"></i>
+				View on GitHub
+			</a>
+		</p>
+		{{ end }}
+	</div>
+</div>
+
+{{ $related := .Site.RegularPages.Related . | first 3 }}
+{{ with $related }}
+<div class="alt-section">
+	<div class="contentWrap">
+		<h2>Similar themes</h2>
+		{{ partial "theme-grid.html" . }}
+	</div>
+</div>
+{{ end }}
 {{ end }}

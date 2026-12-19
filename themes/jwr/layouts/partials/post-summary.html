@@ -1,3 +1,19 @@
-<article>
-	{{ partial "post-header.html" . }}
-</article>
+{{ $featured_image := partial "func/GetFeaturedImage.html" . }}
+<a class="theme-card" href="{{ .RelPermalink }}">
+	<div class="theme-card-cover">
+		{{ if $featured_image }}
+		<img src="{{ $featured_image }}" alt="Screenshot of the {{ .Title }} theme" loading="lazy" />
+		{{ else }}
+		<i class="hgi-stroke hgi-paint-board" aria-hidden="true"></i>
+		{{ end }}
+	</div>
+	<div class="theme-card-body">
+		<strong>{{ .Title }}</strong>
+		<span class="theme-card-author">by {{ .Params.Author }}</span>
+		{{ with .GetTerms "tags" }}
+		<ul class="tag-list tag-list--small" aria-label="Tags">
+			{{ range . }}<li>{{ .Data.Term }}</li>{{ end }}
+		</ul>
+		{{ end }}
+	</div>
+</a>

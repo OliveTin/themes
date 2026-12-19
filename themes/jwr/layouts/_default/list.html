@@ -1,16 +1,10 @@
 {{ define "main" }}
-list.html
-<article>
-	<section>
-		{{- .Content -}}
-	</section>
-	<section>
-		{{ range .Paginator.Pages }}
-		<div>
-			{{ .Render "summary" }}
-		</div>
-		{{ end }}
-	</section>
-	{{- template "_internal/pagination.html" . -}}
-</article>
+<div class="alt-section">
+	<div class="contentWrap">
+		<h2>{{ .Title }}</h2>
+		{{ with .Content }}<div class="section-lead">{{ . }}</div>{{ end }}
+		{{ partial "theme-grid.html" .Paginator.Pages }}
+		{{- template "_internal/pagination.html" . -}}
+	</div>
+</div>
 {{ end }}

@@ -1,9 +1,11 @@
-<footer role="contentinfo">
-	<a href = "https://docs.olivetin.app/reference/reference_themes_for_developers.html">Develop your own Theme</a>
-
-	<p>&copy; {{ with .Site.Copyright | default .Site.Title }} {{ . | safeHTML }} {{ now.Format "2006"}} {{ end }}</p>
-
-	<div>{{ partial "social-follow.html" . }}</div>
-
-	<aside>Themes are individually licensed as the author decides. </aside>
+<footer aria-label="Footer">
+	<div class="contentWrap" role="none">
+		<p><strong>OliveTin</strong></p>
+		<p>
+			<a href="https://docs.olivetin.app/reference/reference_themes_for_developers.html">Develop your own theme</a>
+			&middot;
+			<a href="https://github.com/OliveTin/themes">Add your theme to this site</a>
+		</p>
+		<p>Themes are licensed individually, as each author decides. This page does not set any cookies.</p>
+	</div>
 </footer>

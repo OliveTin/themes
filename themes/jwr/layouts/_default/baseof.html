@@ -2,11 +2,10 @@
 <html lang="{{ site.LanguageCode | default site.Language.Lang  }}">
 	<head>
 		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 
-		<title>{{ block "title" . }}{{ with .Params.Title }}{{ . }} | {{ end }}{{ .Site.Title }}{{ end }}</title>
+		<title>{{ block "title" . }}{{ if not .IsHome }}{{ with .Title }}{{ . }} | {{ end }}{{ end }}{{ .Site.Title }}{{ end }}</title>
 
-		<meta name="viewport" content="width=device-width,minimum-scale=1">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{if .IsPage}}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}">
 
 		{{ hugo.Generator }}
@@ -20,17 +19,17 @@
 		<meta name="robots" content="noindex, nofollow">
 		{{ end }}
 
+		<link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
+
 		{{ $bundleRaw := resources.Get "css/main.css" | resources.ExecuteAsTemplate "css/main.tmp.css" . }}
-
-		{{ $cssOpts := (dict "targetPath" "css/main.css" ) }}
+		{{ $cssOpts := (dict "targetPath" "css/main.css" "transpiler" "dartsass") }}
 		{{ $bundle := $bundleRaw | toCSS $cssOpts | minify | fingerprint }}
-		<link rel="stylesheet" href="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}" crossorigin="anonymous" media="screen">
+		<link rel="stylesheet" href="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}" crossorigin="anonymous">
 
-		<link rel="shortcut icon" href="{{ relURL ($.Site.Params.favicon) }}" type="image/x-icon" />
+		<link rel="shortcut icon" href="{{ relURL ($.Site.Params.favicon) }}" type="image/png" />
 
 		{{ with .OutputFormats.Get "RSS" }}
 		<link href="{{ .RelPermalink }}" rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" />
-		<link href="{{ .RelPermalink }}" rel="feed" type="application/rss+xml" title="{{ $.Site.Title }}" />
 		{{ end }}
 
 		{{/* NOTE: These Hugo Internal Templates can be found starting at https://github.com/gohugoio/hugo/tree/master/tpl/tplimpl/embedded/templates */}}
@@ -40,14 +39,47 @@
 	</head>
 
 	<body>
-
-		<header>
-			{{ partial "site-navigation.html" .}}
+		<header aria-label="Header, with main navigation">
+			<div class="contentWrap" role="none">
+				{{ partial "site-navigation.html" . }}
+			</div>
 		</header>
 
-		<main role="main">
+		<main aria-label="Main content">
 			{{ block "main" . }}{{ end }}
 		</main>
-		{{ block "footer" . }}{{ partialCached "site-footer.html" . }}{{ end }}
+
+		{{ partialCached "site-footer.html" . }}
+
+		<script>
+			(function () {
+				var toggle = document.getElementById("nav-toggle");
+				var nav = document.getElementById("main-nav");
+				if (!toggle || !nav) return;
+
+				toggle.addEventListener("click", function () {
+					var open = nav.classList.toggle("is-open");
+					toggle.setAttribute("aria-expanded", open ? "true" : "false");
+				});
+
+				document.addEventListener("keydown", function (event) {
+					if (event.key === "Escape" && nav.classList.contains("is-open")) {
+						nav.classList.remove("is-open");
+						toggle.setAttribute("aria-expanded", "false");
+						toggle.focus();
+					}
+				});
+			})();
+
+			document.querySelectorAll("[data-copy]").forEach(function (button) {
+				button.addEventListener("click", function () {
+					var label = button.querySelector(".copy-label");
+					navigator.clipboard.writeText(button.dataset.copy).then(function () {
+						label.textContent = "Copied";
+						setTimeout(function () { label.textContent = "Copy"; }, 2000);
+					});
+				});
+			});
+		</script>
 	</body>
 </html>

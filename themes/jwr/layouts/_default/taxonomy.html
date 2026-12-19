@@ -1,10 +1,14 @@
 {{ define "main" }}
+<div class="page-hero">
+	<div class="contentWrap">
+		<p class="breadcrumb"><a href="{{ .Site.Home.RelPermalink }}"><i class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></i>All themes</a></p>
+		<h1>Themes tagged &ldquo;{{ .Data.Term }}&rdquo;</h1>
+	</div>
+</div>
 
-<aside class = "currentPage">You are viewing a tag: <strong>{{ .Title }}</strong>.</aside>
-
-<section>
-	{{ range  .Pages }}
-	{{ partial "post-summary.html" . }}
-	{{ end }}
-</section>
+<div class="alt-section">
+	<div class="contentWrap">
+		{{ partial "theme-grid.html" .Pages }}
+	</div>
+</div>
 {{ end }}

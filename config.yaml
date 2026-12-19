@@ -1,13 +1,43 @@
 baseURL: 'https://olivetin.app/themes/'
 languageCode: 'en-us'
-title: 'OliveTin Theme directory'
+title: 'OliveTin Themes'
+
 theme: "jwr"
+
+params:
+  description: 'Themes that change the look of OliveTin, the web interface for running predefined shell commands.'
+  favicon: 'images/logo.png'
 
 menu:
   main:
-    - name: 'Themes List'
-      pageRef: 'http://olivetin.app/themes/'
-      weight: 99
+    - name: 'Homepage'
+      url: 'https://www.olivetin.app'
+      weight: 10
+      params:
+        icon: 'hgi-home-01'
 
-    - name: 'Main OliveTin Website'
-      pageRef: 'http://olivetin.app'
+    - name: 'Documentation'
+      url: 'https://docs.olivetin.app'
+      weight: 20
+      params:
+        icon: 'hgi-book-open-01'
+
+    - name: 'Chat on Discord'
+      url: 'https://discord.gg/jhYWWpNJ3v'
+      weight: 30
+      params:
+        icon: 'hgi-discord'
+        external: true
+
+    - name: 'Themes'
+      url: 'https://www.olivetin.app/themes/'
+      weight: 40
+      params:
+        icon: 'hgi-paint-board'
+
+    - name: 'Code on GitHub'
+      url: 'https://github.com/OliveTin/OliveTin'
+      weight: 50
+      params:
+        icon: 'hgi-github'
+        external: true
