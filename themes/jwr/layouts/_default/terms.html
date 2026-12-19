@@ -1,9 +1,18 @@
 {{ define "main" }}
-<section>
-	<ul>
-		{{ range $term := .Data.Pages }}
-		<li><a href="{{ $term.RelPermalink }}">{{ $.Data.Singular | humanize }}: {{ $term.LinkTitle }}</a> ({{ len $term.Pages }} articles)</li>
-		{{ end }}
-	</ul>
-</section>
+<div class="page-hero">
+	<div class="contentWrap">
+		<p class="breadcrumb"><a href="{{ .Site.Home.RelPermalink }}"><i class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></i>All themes</a></p>
+		<h1>{{ .Title }}</h1>
+	</div>
+</div>
+
+<div class="alt-section">
+	<div class="contentWrap">
+		<ul class="tag-list">
+			{{ range .Data.Terms.Alphabetical }}
+			<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Data.Term }} ({{ .Count }})</a></li>
+			{{ end }}
+		</ul>
+	</div>
+</div>
 {{ end }}

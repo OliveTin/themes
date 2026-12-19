@@ -1,15 +1,17 @@
-<nav>
-	<h1><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a></h1>
-	{{ if .Site.Menus.main }}
-	<ul>
+<nav aria-label="Main navigation" id="main-nav">
+	<button type="button" class="nav-toggle" id="nav-toggle" aria-controls="main-menu" aria-expanded="false">
+		<i class="hgi-stroke hgi-menu-01 nav-toggle-open" aria-hidden="true"></i>
+		<i class="hgi-stroke hgi-cancel-01 nav-toggle-close" aria-hidden="true"></i>
+		<span class="nav-toggle-label">Menu</span>
+	</button>
+	<ul id="main-menu" role="none">
 		{{ range .Site.Menus.main }}
 		<li>
-			<a href = "{{ .PageRef }}">
-				{{ .Name }}
+			<a href="{{ .URL }}"{{ if .Params.external }} target="_blank" rel="noopener noreferrer"{{ end }}>
+				{{- with .Params.icon }}<i class="hgi-stroke {{ . }}" aria-hidden="true"></i>{{ end -}}
+				{{ .Name -}}
 			</a>
 		</li>
 		{{ end }}
 	</ul>
-	{{ end }}
-	{{ partialCached "social-follow.html" . }}
 </nav>

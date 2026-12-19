@@ -1,8 +1,13 @@
-{{ define "header" }}{{ partial "page-header.html" . }}{{ end }}
 {{ define "main" }}
-    <article class="center cf pv5 measure-wide-l">
-      <h1>
-        This is not the page you were looking for
-      </h1>
-    </article>
+<div class="page-hero">
+	<div class="contentWrap">
+		<h1>This is not the page you were looking for</h1>
+		<p class="hero-actions hero-actions--left">
+			<a class="btn btn-primary" href="{{ .Site.Home.RelPermalink }}">
+				<i class="hgi-stroke hgi-paint-board" aria-hidden="true"></i>
+				Browse all themes
+			</a>
+		</p>
+	</div>
+</div>
 {{ end }}

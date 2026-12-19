@@ -1,9 +1,5 @@
-<ul class="tags">
+<ul class="tag-list" aria-label="Tags">
 	{{ range .GetTerms "tags" }}
-	<li>
-		<a href="{{ .RelPermalink }}" class="link f5 grow no-underline br-pill ba ph3 pv2 mb2 dib black sans-serif">
-			{{- .LinkTitle -}}
-		</a>
-	</li>
+	<li><a href="{{ .RelPermalink }}">{{ .Data.Term }}</a></li>
 	{{ end }}
 </ul>
